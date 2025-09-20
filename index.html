@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>配列を足し算（for文×ボタン）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50">
+  <main class="mx-auto max-w-2xl p-6">
+    <section class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 p-6 space-y-6">
+      <header class="flex items-center justify-between">
+        <h1 class="text-2xl font-semibold text-slate-900">配列を足し算（for文）</h1>
+        <span class="text-xs text-slate-500">HTML + Tailwind CSS + JS</span>
+      </header>
+
+      <!-- 入力行 -->
+      <div class="grid gap-3 sm:grid-cols-3">
+        <label class="sm:col-span-2 flex rounded-xl ring-1 ring-slate-300 bg-slate-50/60 focus-within:ring-indigo-500 transition">
+          <!-- 誤入力テストしやすいように text + 数字キーボード -->
+          <input id="numInput" type="text" inputmode="numeric"
+                 class="flex-1 bg-transparent px-4 py-3 outline-none"
+                 placeholder="数値を入力（例: 12）" />
+        </label>
+        <!-- ここはJS側で色（テーマ）を当てます -->
+        <button id="addBtn" class="rounded-xl text-white px-4 py-3 font-medium active:scale-[.99] transition">
+          追加
+        </button>
+      </div>
+
+      <!-- 小さな操作群 -->
+      <div class="flex gap-2 flex-wrap items-center">
+        <button id="addRandomBtn" class="rounded-full px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm">ランダム追加</button>
+        <button id="undoBtn" class="rounded-full px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm">ひとつ戻す</button>
+        <button id="clearBtn" class="rounded-full px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm">クリア</button>
+
+        <!-- テーマ切替 -->
+        <label class="ml-auto flex items-center gap-2 text-sm text-slate-600">
+          テーマ:
+          <select id="themeSel" class="rounded-lg ring-1 ring-slate-300 bg-white px-3 py-2 text-sm">
+            <option value="indigo">Indigo</option>
+            <option value="emerald">Emerald</option>
+            <option value="rose">Rose</option>
+            <option value="slate">Slate</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 配列の中身表示 -->
+      <div>
+        <h2 class="text-lg font-medium text-slate-900 mb-2">現在の配列</h2>
+        <p id="emptyHint" class="text-slate-500 text-sm">まだ空です。数値を追加してください。</p>
+        <div id="items" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 集計カード -->
+      <div class="grid grid-cols-3 gap-4 text-center">
+        <div class="rounded-xl bg-slate-50 p-4">
+          <p class="text-xs text-slate-500">合計（for文）</p>
+          <p id="sum" class="text-2xl font-semibold text-slate-900">0</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 p-4">
+          <p class="text-xs text-slate-500">件数</p>
+          <p id="count" class="text-2xl font-semibold text-slate-900">0</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 p-4">
+          <p class="text-xs text-slate-500">平均</p>
+          <p id="avg" class="text-2xl font-semibold text-slate-900">0.00</p>
+        </div>
+      </div>
+
+      <!-- コード表示（details はそのまま活かす） -->
+      <div class="flex items-center gap-2">
+        <button id="toggleCode" class="rounded-full px-3 py-2 bg-slate-100 hover:bg-slate-200 text-sm">
+          展開する
+        </button>
+        <span class="text-xs text-slate-500">（外部ボタンで開閉）</span>
+      </div>
+
+      <details id="codeBox" class="rounded-xl bg-slate-900 text-slate-100 p-4">
+        <summary class="cursor-pointer select-none text-sm opacity-80">このページで使っている for文（展開する）</summary>
+        <pre class="mt-3 text-sm overflow-x-auto"><code id="codeSample"></code></pre>
+      </details>
+    </section>
+  </main>
+
+  <!-- 外部JS -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
